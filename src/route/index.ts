@@ -25,6 +25,7 @@ export const router = createBrowserRouter([
         path: "/about",
         Component:About,
       },
+       
       {
         path: "/blog",
         Component:BlogPage
@@ -51,7 +52,8 @@ export const router = createBrowserRouter([
         path: "/login",
         Component:Login02Page
         
-      }
+      },
+     
       
       // {
       //   path: "/footer",

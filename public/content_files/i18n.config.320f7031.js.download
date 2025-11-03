@@ -1,1 +1,0 @@
-import e from"./en_US.1a9c6cf8.js";const n={legacy:!1,locale:"en-US",messages:{en:e},silentTranslationWarn:!0};export{n as default};

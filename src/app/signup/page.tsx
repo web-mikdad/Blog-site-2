@@ -1,6 +1,6 @@
 "use client";
 
-import { Logo } from "@/components/logo";
+import { Logo } from "@/components/Lyout/Logo";
 import { Button } from "@/components/ui/button";
 import {
   Form,
@@ -13,8 +13,8 @@ import {
 import { Input } from "@/components/ui/input";
 import { Separator } from "@/components/ui/separator";
 import { zodResolver } from "@hookform/resolvers/zod";
-import Link from "next/link";
 import { useForm } from "react-hook-form";
+import { Link } from "react-router";
 import { z } from "zod";
 
 const formSchema = z.object({
@@ -38,7 +38,7 @@ const SignUp02Page = () => {
   return (
     <div className="min-h-screen flex items-center justify-center bg-muted">
       <div className="max-w-sm w-full flex flex-col items-center border rounded-lg px-6 py-8 shadow-sm/5 bg-card">
-        <Logo className="h-9 w-9" />
+        <Logo/>
         <p className="mt-4 text-xl font-semibold tracking-tight">
           Sign up for Shadcn UI Blocks
         </p>
@@ -103,7 +103,7 @@ const SignUp02Page = () => {
 
         <p className="mt-5 text-sm text-center">
           Already have an account?
-          <Link href="#" className="ml-1 underline text-muted-foreground">
+          <Link to="#" className="ml-1 underline text-muted-foreground">
             Log in
           </Link>
         </p>

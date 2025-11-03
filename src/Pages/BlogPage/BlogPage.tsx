@@ -1,144 +1,125 @@
+import { motion } from "framer-motion";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 import { ChevronRight } from "lucide-react";
-import { Link } from "react-router";
+import { Link } from "react-router-dom";
 
-const data = [
+const blogs = [
   {
     id: 1,
-    name: "মাদ্রাসার পরিচিতি",
-    image: "/image.png", 
-    paragraph:" প্রশাসনিক ইউনিট সুযোগ্য মুতাওয়াল্লী ও গভর্নিংবডির তত্তাবধানে একজন ভারপ্রাপ্ত অধ্যক্ষের অধীন মাদ্রাসাটি ইসলাম শিক্ষায় অবদান রাখছে। "
-
+    title: "Empowering Students Through Modern Education",
+    image:
+      "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1200&q=80",
+    desc: "Education today blends creativity, technology, and critical thinking — empowering learners to face the challenges of tomorrow with confidence.",
   },
-    {
+  {
     id: 2,
-    name: "মাদ্রাসার ইতিহাস",
-    image: "/image.png", // ✅ use absolute path from /public
-    paragraph:"বাংলাদেশ মাদ্রাসা ছাত্রকল্যাণ পরিষদের উপদেষ্টা অধ্যক্ষ মাওলানা যাইনুল আবেদীনের সভাপতিত্বে এ সেমিনারে প্রধান আলোচক ছিলেন ইসলামি আরবি বিশ্ববিদ্যালয়ের ভাইস চ্যান্সেলর অধ্যাপক ড. মো. শামসুল আলম।  এতে মূল প্রবন্ধ উপস্থাপন করেন বাংলাদেশ মাদ্রাসা শিক্ষা বোর্ডের কারিকুলাম বিশেষজ্ঞ ড. মোহাম্মদ হেদায়েত উল্লাহ।"
+    title: "The Art of Learning English with Confidence",
+    image:"/public/about-us.png",
+    desc: "Mastering English opens global doors. It’s not just about grammar — it’s about communication, connection, and cultural fluency.",
   },
   {
     id: 3,
-    name: "মাদ্রাসার ব্যাবস্থাপনা",
-    image: "/image.png", 
-    paragraph:"প্রশাসনিক ইউনিট সুযোগ্য মুতাওয়াল্লী ও গভর্নিংবডির তত্তাবধানে একজন ভারপ্রাপ্ত অধ্যক্ষের অধীন মাদ্রাসাটি ইসলাম শিক্ষায় অবদান রাখছে।"
-  },{
-    id: 4,
-    name: "মাদ্রাসার পরিচিতি",
-    image: "/image.png", 
-    paragraph:" প্রশাসনিক ইউনিট সুযোগ্য মুতাওয়াল্লী ও গভর্নিংবডির তত্তাবধানে একজন ভারপ্রাপ্ত অধ্যক্ষের অধীন মাদ্রাসাটি ইসলাম শিক্ষায় অবদান রাখছে। "
-
+    title: "Integrating Technology into Daily Learning",
+    image:
+      "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1200&q=80",
+    desc: "Digital tools and smart learning environments are reshaping classrooms, making education more interactive and accessible than ever.",
   },
-    {
+  {
+    id: 4,
+    title: "Developing Confidence in Public Speaking",
+    image:
+      "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1200&q=80",
+    desc: "Public speaking isn’t a talent — it’s a trainable skill. Learn how to communicate clearly, engage your audience, and speak with purpose.",
+  },
+  {
     id: 5,
-    name: "মাদ্রাসার ইতিহাস",
-    image: "/image.png", // ✅ use absolute path from /public
-    paragraph:"বাংলাদেশ মাদ্রাসা ছাত্রকল্যাণ পরিষদের উপদেষ্টা অধ্যক্ষ মাওলানা যাইনুল আবেদীনের সভাপতিত্বে এ সেমিনারে প্রধান আলোচক ছিলেন ইসলামি আরবি বিশ্ববিদ্যালয়ের ভাইস চ্যান্সেলর অধ্যাপক ড. মো. শামসুল আলম।  এতে মূল প্রবন্ধ উপস্থাপন করেন বাংলাদেশ মাদ্রাসা শিক্ষা বোর্ডের কারিকুলাম বিশেষজ্ঞ ড. মোহাম্মদ হেদায়েত উল্লাহ।"
+    title: "Why Emotional Intelligence Matters in Learning",
+    image:
+      "https://images.unsplash.com/photo-1580894908361-967195033215?auto=format&fit=crop&w=1200&q=80",
+    desc: "Understanding emotions helps learners collaborate better, manage stress, and achieve both academic and personal success.",
   },
   {
     id: 6,
-    name: "মাদ্রাসার ব্যাবস্থাপনা",
-    image: "/image.png", 
-    paragraph:"প্রশাসনিক ইউনিট সুযোগ্য মুতাওয়াল্লী ও গভর্নিংবডির তত্তাবধানে একজন ভারপ্রাপ্ত অধ্যক্ষের অধীন মাদ্রাসাটি ইসলাম শিক্ষায় অবদান রাখছে।"
+    title: "The Future of Online Education",
+    image:
+      "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1200&q=80",
+    desc: "Online learning has redefined education — blending flexibility, innovation, and accessibility for students across the world.",
   },
-  {
-    id: 7,
-    name: "মাদ্রাসার পরিচিতি",
-    image: "/book.jpg", 
-    paragraph:"বাংলাদেশ মাদ্রাসা ছাত্রকল্যাণ পরিষদের উপদেষ্টা অধ্যক্ষ মাওলানা যাইনুল আবেদীনের সভাপতিত্বে এ সেমিনারে প্রধান আলোচক ছিলেন ইসলামি আরবি বিশ্ববিদ্যালয়ের ভাইস চ্যান্সেলর অধ্যাপক ড. মো. শামসুল আলম।  এতে মূল প্রবন্ধ উপস্থাপন করেন বাংলাদেশ মাদ্রাসা শিক্ষা বোর্ডের কারিকুলাম বিশেষজ্ঞ ড. মোহাম্মদ হেদায়েত উল্লাহ।"
-  },
-  {
-    id: 8,
-    name: "মাদ্রাসার ইতিহাস",
-    image: "/book.jpg", 
-    paragraph:"প্রশাসনিক ইউনিট সুযোগ্য মুতাওয়াল্লী ও গভর্নিংবডির তত্তাবধানে একজন ভারপ্রাপ্ত অধ্যক্ষের অধীন মাদ্রাসাটি ইসলাম শিক্ষায় অবদান রাখছে।"
-  },
-   {
-    id: 9,
-    name: "মাদ্রাসার ব্যাবস্থাপনা",
-    image: "/book.jpg", 
-    paragraph:"বাংলাদেশ মাদ্রাসা ছাত্রকল্যাণ পরিষদের উপদেষ্টা অধ্যক্ষ মাওলানা যাইনুল আবেদীনের সভাপতিত্বে এ সেমিনারে প্রধান আলোচক ছিলেন ইসলামি আরবি বিশ্ববিদ্যালয়ের ভাইস চ্যান্সেলর অধ্যাপক ড. মো. শামসুল আলম।  এতে মূল প্রবন্ধ উপস্থাপন করেন বাংলাদেশ মাদ্রাসা শিক্ষা বোর্ডের কারিকুলাম বিশেষজ্ঞ ড. মোহাম্মদ হেদায়েত উল্লাহ। "
-  } ,
-  {
-    id: 10,
-    name: "মাদ্রাসার পরিচিতি",
-    image: "/book.jpg", 
-    paragraph:"বাংলাদেশ মাদ্রাসা ছাত্রকল্যাণ পরিষদের উপদেষ্টা অধ্যক্ষ মাওলানা যাইনুল আবেদীনের সভাপতিত্বে এ সেমিনারে প্রধান আলোচক ছিলেন ইসলামি আরবি বিশ্ববিদ্যালয়ের ভাইস চ্যান্সেলর অধ্যাপক ড. মো. শামসুল আলম।  এতে মূল প্রবন্ধ উপস্থাপন করেন বাংলাদেশ মাদ্রাসা শিক্ষা বোর্ডের কারিকুলাম বিশেষজ্ঞ ড. মোহাম্মদ হেদায়েত উল্লাহ।"
-  },
-  {
-    id: 11,
-    name: "মাদ্রাসার ইতিহাস",
-    image: "/book.jpg", 
-    paragraph:"প্রশাসনিক ইউনিট সুযোগ্য মুতাওয়াল্লী ও গভর্নিংবডির তত্তাবধানে একজন ভারপ্রাপ্ত অধ্যক্ষের অধীন মাদ্রাসাটি ইসলাম শিক্ষায় অবদান রাখছে।"
-  },
-   {
-    id: 12,
-    name: "মাদ্রাসার ব্যাবস্থাপনা",
-    image: "/book.jpg", 
-    paragraph:"বাংলাদেশ মাদ্রাসা ছাত্রকল্যাণ পরিষদের উপদেষ্টা অধ্যক্ষ মাওলানা যাইনুল আবেদীনের সভাপতিত্বে এ সেমিনারে প্রধান আলোচক ছিলেন ইসলামি আরবি বিশ্ববিদ্যালয়ের ভাইস চ্যান্সেলর অধ্যাপক ড. মো. শামসুল আলম।  এতে মূল প্রবন্ধ উপস্থাপন করেন বাংলাদেশ মাদ্রাসা শিক্ষা বোর্ডের কারিকুলাম বিশেষজ্ঞ ড. মোহাম্মদ হেদায়েত উল্লাহ। "
-  }
 ];
 
 const BlogPage = () => {
   return (
-    <div className="max-w-(--breakpoint-xl) mx-auto py-16 px-6 xl:px-0">
-      <div className="flex items-end justify-between">
-        <h2 className="text-3xl font-bold tracking-tight">Posts</h2>
-        <Select defaultValue="recommended">
-          <SelectTrigger className="w-[180px]">
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="recommended">Recommended</SelectItem>
-            <SelectItem value="latest">Latest</SelectItem>
-            <SelectItem value="popular">Popular</SelectItem>
-          </SelectContent>
-        </Select>
-      </div>
+    <section className="relative py-24 bg-gradient-to-b from-indigo-950 via-indigo-900/90 to-slate-900 overflow-hidden">
+      {/* Glowing background animation */}
+      <motion.div
+        className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[700px] bg-indigo-500/20 blur-3xl rounded-full"
+        animate={{ scale: [1, 1.2, 1], opacity: [0.5, 0.8, 0.5] }}
+        transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+      />
 
-      <div className="mt-4 grid sm:grid-cols-2 lg:grid-cols-3 gap-10">
-        {data.map((item) => (
-          <Card key={item.id} className="shadow-none overflow-hidden rounded-md py-0">
-            <CardHeader className="p-0">
-              <img
-                className="w-full aspect-video rounded-t-md"
-                src={item.image}
-                alt={item.name}
-              />
-            </CardHeader>
-            <CardContent className="pb-6">
-              <div className="flex items-center gap-2">
-                <Badge className="bg-primary/5 text-primary hover:bg-primary/5 shadow-none">
-                  প্রযুক্তি সমূহ
-                </Badge>
-                <span className="font-medium text-xs text-muted-foreground">
-                  ১২ ফেব্রুয়ারি ২০২৪
-                </span>
-              </div>
+      <div className="relative z-10 max-w-7xl mx-auto px-6 text-center">
+        {/* Header Section */}
+        <motion.h2
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1 }}
+          className="text-5xl font-extrabold bg-gradient-to-r from-indigo-400 via-purple-500 to-pink-500 bg-clip-text text-transparent"
+        >
+          Explore Inspiring Blogs
+        </motion.h2>
 
-              <h3 className="mt-4 text-[1.35rem] font-semibold tracking-tight">
-              {item.name}
-              </h3>
-              <p className="mt-2 text-muted-foreground">
-               {item. paragraph}
-              </p>
-              <Link to="/bsubpage"><Button size="sm" className="mt-6 shadow-none">
-                আরো জানুন <ChevronRight />
-              </Button></Link>
-              
-            </CardContent>
-          </Card>
-        ))}
+        <p className="mt-4 text-gray-300 text-lg max-w-2xl mx-auto">
+          Discover insights, ideas, and stories about education, technology, and
+          personal growth — crafted to empower your journey.
+        </p>
+
+        {/* Blog Grid */}
+        <div className="mt-16 grid sm:grid-cols-2 lg:grid-cols-3 gap-10">
+          {blogs.map((blog, index) => (
+            <motion.div
+              key={blog.id}
+              initial={{ opacity: 0, y: 50 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ delay: index * 0.1, duration: 0.7 }}
+            >
+              <Card className="overflow-hidden bg-white/10 backdrop-blur-md border border-white/10 rounded-3xl shadow-lg hover:shadow-[0_0_30px_rgba(99,102,241,0.3)] transition-all duration-500">
+                {/* Blog Image */}
+                <CardHeader className="p-0 overflow-hidden">
+                  <motion.img
+                    whileHover={{ scale: 1.08 }}
+                    transition={{ duration: 0.5 }}
+                    src={blog.image}
+                    alt={blog.title}
+                    loading="lazy"
+                    className="w-full h-64 object-cover rounded-t-3xl brightness-95 hover:brightness-105"
+                  />
+                </CardHeader>
+
+                {/* Blog Content */}
+                <CardContent className="p-6 text-left">
+                  <Badge className="bg-gradient-to-r from-indigo-500 to-purple-500 text-white mb-3 px-3 py-1 rounded-full text-xs tracking-wide">
+                    Education & Growth
+                  </Badge>
+                  <h3 className="text-xl font-semibold text-white mb-2 hover:text-indigo-300 transition">
+                    {blog.title}
+                  </h3>
+                  <p className="text-gray-300 text-sm leading-relaxed">
+                    {blog.desc}
+                  </p>
+                  <Link to="/bsubpage">
+                    <Button className="mt-6 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-pink-500 text-white rounded-full shadow-md">
+                      Read More <ChevronRight className="ml-1 size-4" />
+                    </Button>
+                  </Link>
+                </CardContent>
+              </Card>
+            </motion.div>
+          ))}
+        </div>
       </div>
-    </div>
+    </section>
   );
 };
 
