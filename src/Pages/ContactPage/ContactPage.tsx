@@ -8,16 +8,16 @@ const contactInfo = [
     icon: <MailIcon className="w-6 h-6" />,
     title: "Email",
     desc: "Reach out to me anytime for collaboration or inquiries.",
-    link: "mailto:mikdad@gmail.com",
-    display: "mikdad@gmail.com",
+    link: "mailto:webmikdad@gmail.com",
+    display: "webmikdad@gmail.com",
   },
   {
     id: 2,
     icon: <MapPinIcon className="w-6 h-6" />,
     title: "Address",
     desc: "Visit or send mail to my teaching office.",
-    link: "https://www.google.com/maps/search/Baroygong,+Trishal,+Mymensingh/",
-    display: "Baroygong, Trishal, Mymensingh",
+    link: "https://www.google.com/maps/search/Trishal,+Mymensingh/",
+    display: "Trishal, Mymensingh",
   },
   {
     id: 3,
@@ -90,7 +90,7 @@ const ContactPage = () => (
           Message on WhatsApp
         </Link>
         <Link
-          to="mailto:mikdad@gmail.com"
+          to="mailto:webmikdad@gmail.com"
           className="px-8 py-3 rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-semibold shadow-md hover:scale-105 transition"
         >
           Send Email

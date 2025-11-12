@@ -9,7 +9,7 @@ import { Link } from "react-router";
 export const Header = () => {
   return (
     <div className=" mt-4 px-6">
-      <nav className=" top-6 inset-x-4 h-16 bg-background border dark:border-slate-700/70 max-w-(--breakpoint-xl) mx-auto rounded-full">
+      <nav className=" fixed top-0 left-0 w-[100%] z-1000 h-16 bg-background border dark:border-slate-700/70 max-w-(--breakpoint-xl) mx-auto rounded-full">
         <div className="h-full flex items-center justify-between mx-auto px-4">
           <div className="flex items-center gap-2 md:gap-6">
             <div className="relative hidden md:block">
